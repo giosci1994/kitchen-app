@@ -29,6 +29,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      # The social preview lives in docs/ (with its source); the page links it as og:image.
+      - name: Add the social preview
+        run: cp docs/social-preview.png website/social-preview.png
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

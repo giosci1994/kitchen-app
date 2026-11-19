@@ -1,20 +1,25 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en"
+  data-en-title="Kitchen App — Modern Kitchen &amp; Restaurant Management"
+  data-it-title="Kitchen App — Gestione moderna di cucina e ristorante">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#070b0a" />
   <meta name="description"
-    content="Kitchen App — Piattaforma moderna per la gestione di cucine professionali, magazzino, ricettari e prep-list." />
+    content="Kitchen App — A modern platform to run professional kitchens: storage, recipe books and prep lists."
+    data-en="Kitchen App — A modern platform to run professional kitchens: storage, recipe books and prep lists."
+    data-it="Kitchen App — Piattaforma moderna per la gestione di cucine professionali, magazzino, ricettari e prep-list." />
   <title>Kitchen App — Modern Kitchen & Restaurant Management</title>
 
   <!-- Open Graph -->
   <meta property="og:title" content="Kitchen App — Kitchen & Restaurant Management" />
   <meta property="og:description"
-    content="Piattaforma moderna e PWA per ottimizzare il lavoro di brigata, inventario, ricette e preparazioni quotidiane." />
+    content="A modern PWA for the brigade's work: inventory, recipes and daily prep." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./assets/Home.jpg" />
+  <meta property="og:url" content="https://giosci1994.github.io/kitchen-app/" />
+  <meta property="og:image" content="https://giosci1994.github.io/kitchen-app/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Fonts -->
@@ -24,6 +29,7 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css" />
+  <script src="./js/main.js" defer></script>
 </head>
 
 <body>
@@ -40,12 +46,13 @@
       </div>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Caratteristiche</a>
-        <a href="#screenshots">Schermate</a>
-        <a href="#quickstart">Installazione</a>
+        <a href="#features" data-en="Features" data-it="Caratteristiche">Features</a>
+        <a href="#screenshots" data-en="Screenshots" data-it="Schermate">Screenshots</a>
+        <a href="#quickstart" data-en="Install" data-it="Installazione">Install</a>
       </nav>
 
       <div class="nav-cta">
+        <button id="lang-toggle" class="btn ghost small lang-btn" type="button" aria-label="Passa all'italiano">IT</button>
         <a class="btn primary small" href="https://github.com/giosci1994/kitchen-app" target="_blank"
           rel="noreferrer">GitHub</a>
       </div>
@@ -57,21 +64,17 @@
       <div class="hero-left">
         <div class="kicker">
           <span class="dot"></span>
-          <span>Open Source Architecture</span>
+          <span data-en="Open source · self-hosted" data-it="Open Source Architecture">Open source · self-hosted</span>
         </div>
 
-        <h1>
-          Gestione professionale, <span class="accent-text">reinventata</span>.
-        </h1>
+        <h1 data-en="Professional kitchens, &lt;span class=&quot;accent-text&quot;&gt;reinvented&lt;/span&gt;." data-it="Gestione professionale, &lt;span class=&quot;accent-text&quot;&gt;reinventata&lt;/span&gt;.">Professional kitchens, <span class="accent-text">reinvented</span>.</h1>
 
-        <p class="lead">
-          Una Web App reattiva ed elegante progettata per semplificare l'inventario in tempo reale, la gestione del ricettario, le liste di preparazione (Prep-List) ed i menu degustazione. Installabile come PWA.
-        </p>
+        <p class="lead" data-en="A fast, clean web app that makes real-time inventory, the recipe book, prep lists and tasting menus simple. Installable as a PWA." data-it="Una Web App reattiva ed elegante progettata per semplificare l'inventario in tempo reale, la gestione del ricettario, le liste di preparazione (Prep-List) ed i menu degustazione. Installabile come PWA.">A fast, clean web app that makes real-time inventory, the recipe book, prep lists and tasting menus simple. Installable as a PWA.</p>
 
         <div class="hero-actions">
-          <a class="btn primary" href="#quickstart">Inizia Subito</a>
+          <a class="btn primary" href="#quickstart" data-en="Get started" data-it="Inizia Subito">Get started</a>
           <a class="btn ghost" href="https://github.com/giosci1994/kitchen-app" target="_blank"
-            rel="noreferrer">View on GitHub</a>
+            rel="noreferrer" data-en="View on GitHub" data-it="View on GitHub">View on GitHub</a>
         </div>
 
         <div class="topics">
@@ -96,123 +99,139 @@
 
     <section id="features" class="section">
       <div class="section-head">
-        <span class="section-label">Funzionalità</span>
-        <h2>Tutto ciò di cui la tua cucina ha bisogno.</h2>
-        <p>Una piattaforma integrata per eliminare il disordine e mantenere la brigata sincronizzata.</p>
+        <span class="section-label" data-en="Features" data-it="Funzionalità">Features</span>
+        <h2 data-en="Everything your kitchen needs." data-it="Tutto ciò di cui la tua cucina ha bisogno.">Everything your kitchen needs.</h2>
+        <p data-en="One platform to cut the clutter and keep the whole brigade in sync." data-it="Una piattaforma integrata per eliminare il disordine e mantenere la brigata sincronizzata.">One platform to cut the clutter and keep the whole brigade in sync.</p>
       </div>
 
       <div class="cards-grid">
         <div class="card reveal">
           <span class="card-icon">📦</span>
-          <h3>Magazzino & Inventario</h3>
-          <p>Tracciamento delle giacenze in tempo reale, avvisi di sottoscorta ed una griglia ottimizzata appositamente per smartphone.</p>
+          <h3 data-en="Storage &amp;amp; inventory" data-it="Magazzino &amp; Inventario">Storage &amp; inventory</h3>
+          <p data-en="Real-time stock tracking, low-stock alerts and a grid built for smartphones." data-it="Tracciamento delle giacenze in tempo reale, avvisi di sottoscorta ed una griglia ottimizzata appositamente per smartphone.">Real-time stock tracking, low-stock alerts and a grid built for smartphones.</p>
         </div>
         <div class="card reveal">
           <span class="card-icon">📖</span>
-          <h3>Ricettario & Dosaggi</h3>
-          <p>Schede tecniche dettagliate per ogni piatto con procedurali, grammature precise e foto in alta definizione.</p>
+          <h3 data-en="Recipes &amp;amp; quantities" data-it="Ricettario &amp; Dosaggi">Recipes &amp; quantities</h3>
+          <p data-en="Detailed technical sheets for every dish, with method, exact weights and high-resolution photos." data-it="Schede tecniche dettagliate per ogni piatto con procedurali, grammature precise e foto in alta definizione.">Detailed technical sheets for every dish, with method, exact weights and high-resolution photos.</p>
         </div>
         <div class="card reveal">
           <span class="card-icon">🍽️</span>
-          <h3>Carte & Degustazione</h3>
-          <p>Organizza i menu del ristorante, inclusi i percorsi Degustazione con associazioni dirette ai piatti del ricettario.</p>
+          <h3 data-en="Menus &amp;amp; tasting" data-it="Carte &amp; Degustazione">Menus &amp; tasting</h3>
+          <p data-en="Organise the restaurant's menus, tasting menus included, linked straight to the dishes in the recipe book." data-it="Organizza i menu del ristorante, inclusi i percorsi Degustazione con associazioni dirette ai piatti del ricettario.">Organise the restaurant's menus, tasting menus included, linked straight to the dishes in the recipe book.</p>
         </div>
         <div class="card reveal">
           <span class="card-icon">📝</span>
-          <h3>Prep-List</h3>
-          <p>Organizza il lavoro della brigata suddiviso per data o linea di servizio. Form di aggiunta rapido e spunta visiva.</p>
+          <h3 data-en="Prep lists" data-it="Prep-List">Prep lists</h3>
+          <p data-en="Plan the brigade's work by date or by station. Quick add form and visual check-off." data-it="Organizza il lavoro della brigata suddiviso per data o linea di servizio. Form di aggiunta rapido e spunta visiva.">Plan the brigade's work by date or by station. Quick add form and visual check-off.</p>
         </div>
         <div class="card reveal">
           <span class="card-icon">📅</span>
-          <h3>Eventi & Prenotazioni</h3>
-          <p>Pianifica banchetti e serate speciali collegando direttamente la spesa ed i task agli eventi in programma.</p>
+          <h3 data-en="Events &amp;amp; bookings" data-it="Eventi &amp; Prenotazioni">Events &amp; bookings</h3>
+          <p data-en="Plan banquets and special nights, with shopping and tasks linked to each upcoming event." data-it="Pianifica banchetti e serate speciali collegando direttamente la spesa ed i task agli eventi in programma.">Plan banquets and special nights, with shopping and tasks linked to each upcoming event.</p>
         </div>
         <div class="card reveal">
           <span class="card-icon">📱</span>
-          <h3>PWA & Chat</h3>
-          <p>Installa l'app nativamente su iOS, Android o Desktop. Comunica velocemente grazie alla chat di brigata integrata.</p>
+          <h3 data-en="PWA &amp;amp; chat" data-it="PWA &amp; Chat">PWA &amp; chat</h3>
+          <p data-en="Install the app on iOS, Android or desktop. Talk fast with the built-in brigade chat." data-it="Installa l'app nativamente su iOS, Android o Desktop. Comunica velocemente grazie alla chat di brigata integrata.">Install the app on iOS, Android or desktop. Talk fast with the built-in brigade chat.</p>
         </div>
       </div>
     </section>
 
     <section id="screenshots" class="section">
       <div class="section-head">
-        <span class="section-label">Interfaccia</span>
-        <h2>Progettata per l'uso sul campo.</h2>
-        <p>Design curato nei minimi dettagli per un'esperienza fluida anche durante il servizio.</p>
+        <span class="section-label" data-en="Interface" data-it="Interfaccia">Interface</span>
+        <h2 data-en="Made for use on the line." data-it="Progettata per l'uso sul campo.">Made for use on the line.</h2>
+        <p data-en="Designed down to the details, smooth even in the middle of service." data-it="Design curato nei minimi dettagli per un'esperienza fluida anche durante il servizio.">Designed down to the details, smooth even in the middle of service.</p>
       </div>
 
       <div class="shots-grid">
         <figure class="shot reveal">
           <img src="./assets/Magazzino.jpg" alt="Magazzino">
-          <figcaption>Gestione Magazzino</figcaption>
+          <figcaption data-en="Storage" data-it="Gestione Magazzino">Storage</figcaption>
         </figure>
         <figure class="shot reveal">
           <img src="./assets/Ricettario.jpg" alt="Ricettario">
-          <figcaption>Ricettario Digitale</figcaption>
+          <figcaption data-en="Digital recipe book" data-it="Ricettario Digitale">Digital recipe book</figcaption>
         </figure>
         <figure class="shot reveal">
           <img src="./assets/Menu.jpg" alt="Menu Degustazione">
-          <figcaption>Menu Degustazione</figcaption>
+          <figcaption data-en="Tasting menu" data-it="Menu Degustazione">Tasting menu</figcaption>
         </figure>
         <figure class="shot reveal">
           <img src="./assets/Prep_list.jpg" alt="Prep List">
-          <figcaption>Prep List</figcaption>
+          <figcaption data-en="Prep list" data-it="Prep List">Prep list</figcaption>
         </figure>
         <figure class="shot reveal">
           <img src="./assets/Mis_en_place.jpg" alt="Mise en Place">
-          <figcaption>Mise en Place</figcaption>
+          <figcaption data-en="Mise en place" data-it="Mise en Place">Mise en place</figcaption>
         </figure>
         <figure class="shot reveal">
           <img src="./assets/Eventi.jpg" alt="Eventi">
-          <figcaption>Calendario Eventi</figcaption>
+          <figcaption data-en="Events calendar" data-it="Calendario Eventi">Events calendar</figcaption>
         </figure>
         <figure class="shot reveal">
           <img src="./assets/Chat.jpg" alt="Chat">
-          <figcaption>Chat di Brigata</figcaption>
+          <figcaption data-en="Brigade chat" data-it="Chat di Brigata">Brigade chat</figcaption>
         </figure>
       </div>
     </section>
 
     <section id="quickstart" class="section">
       <div class="section-head">
-        <span class="section-label">Installazione</span>
-        <h2>Avvio Rapido con Docker</h2>
+        <span class="section-label" data-en="Install" data-it="Installazione">Install</span>
+        <h2 data-en="Quick start with Docker" data-it="Avvio Rapido con Docker">Quick start with Docker</h2>
       </div>
 
       <div class="quickstart">
-        <p>Esegui semplicemente il deployment tramite Docker Compose su qualsiasi server o Raspberry Pi.</p>
+        <p data-en="Deploy it with Docker Compose on any server or Raspberry Pi." data-it="Esegui semplicemente il deployment tramite Docker Compose su qualsiasi server o Raspberry Pi.">Deploy it with Docker Compose on any server or Raspberry Pi.</p>
         <div class="code-block">
-<pre><code># Clonazione del repository
+<pre><code data-en="# Clone the repository
+git clone https://github.com/giosci1994/kitchen-app.git
+cd kitchen-app
+
+# Start the container
+docker compose up -d --build
+
+# Set up the database and the demo data
+docker compose exec app npx prisma migrate deploy
+docker compose exec app node scripts/seed-demo.js" data-it="# Clonazione del repository
 git clone https://github.com/giosci1994/kitchen-app.git
 cd kitchen-app
 
 # Avvio del container
 docker compose up -d --build
 
-# Inizializzazione Database & Demo Data
+# Inizializzazione Database &amp; Demo Data
+docker compose exec app npx prisma migrate deploy
+docker compose exec app node scripts/seed-demo.js"># Clone the repository
+git clone https://github.com/giosci1994/kitchen-app.git
+cd kitchen-app
+
+# Start the container
+docker compose up -d --build
+
+# Set up the database and the demo data
 docker compose exec app npx prisma migrate deploy
 docker compose exec app node scripts/seed-demo.js</code></pre>
         </div>
-        <p class="hint">Assicurati di aver configurato il file <code>.env</code> seguendo le istruzioni nel repository.</p>
+        <p class="hint" data-en="Make sure the &lt;code&gt;.env&lt;/code&gt; file is set up as described in the repository." data-it="Assicurati di aver configurato il file &lt;code&gt;.env&lt;/code&gt; seguendo le istruzioni nel repository.">Make sure the <code>.env</code> file is set up as described in the repository.</p>
       </div>
 
       <div class="cta-box reveal">
         <div>
-          <h3>Pronto a modernizzare la cucina?</h3>
-          <p>Tutto il codice è open source e disponibile gratuitamente su GitHub.</p>
+          <h3 data-en="Ready to modernise your kitchen?" data-it="Pronto a modernizzare la cucina?">Ready to modernise your kitchen?</h3>
+          <p data-en="All the code is open source and free on GitHub." data-it="Tutto il codice è open source e disponibile gratuitamente su GitHub.">All the code is open source and free on GitHub.</p>
         </div>
-        <a class="btn primary" href="https://github.com/giosci1994/kitchen-app" target="_blank" rel="noreferrer">
-          Scarica Kitchen App
-        </a>
+        <a class="btn primary" href="https://github.com/giosci1994/kitchen-app" target="_blank" rel="noreferrer" data-en="Get Kitchen App" data-it="Scarica Kitchen App">Get Kitchen App</a>
       </div>
     </section>
 
     <footer class="footer">
       <div class="footer-left">
-        <span>Kitchen App © 2026</span>
+        <span>Kitchen App © <span id="year">2026</span></span>
         <span>·</span>
-        <span>Crafted by <a href="https://github.com/giosci1994" target="_blank" rel="noreferrer">giosci1994</a></span>
+        <span data-en="Crafted by &lt;a href=&quot;https://github.com/giosci1994&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;giosci1994&lt;/a&gt;" data-it="Crafted by &lt;a href=&quot;https://github.com/giosci1994&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;giosci1994&lt;/a&gt;">Crafted by <a href="https://github.com/giosci1994" target="_blank" rel="noreferrer">giosci1994</a></span>
       </div>
       <div class="footer-right">
         <a href="https://github.com/giosci1994/kitchen-app" target="_blank" rel="noreferrer">GitHub</a>
@@ -220,19 +239,6 @@ docker compose exec app node scripts/seed-demo.js</code></pre>
     </footer>
   </main>
 
-  <script>
-    // Intersection Observer per le animazioni .reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
 </body>
 
 </html>

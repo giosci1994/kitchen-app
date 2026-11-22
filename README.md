@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/postgresql-15+-4169E1.svg" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/docker-compose-2496ED.svg" alt="Docker Compose" />
   <img src="https://img.shields.io/badge/PWA-ready-5A0FC8.svg" alt="PWA Ready" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange.svg" alt="License: PolyForm Noncommercial 1.0.0" /></a>
   <a href="https://buymeacoffee.com/giosci1994u"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" /></a>
 </p>
 
@@ -127,6 +128,12 @@ docker compose exec app node scripts/seed-demo.js
 If Kitchen App is useful to you, you can buy me a coffee.
 
 <a href="https://buymeacoffee.com/giosci1994u"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="45" alt="Buy Me a Coffee" /></a>
+
+## 📄 License
+
+Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE) — free for personal, educational, and noncommercial use. Commercial use requires a separate license from the author.
+
+Required Notice: Copyright 2026 giosci1994 (https://github.com/giosci1994/kitchen-app)
 
 ---
 

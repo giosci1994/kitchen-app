@@ -6,7 +6,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#070b0a" />
+  <meta name="color-scheme" content="dark light" />
   <meta name="description"
     content="Kitchen App — A modern platform to run professional kitchens: storage, recipe books and prep lists."
     data-en="Kitchen App — A modern platform to run professional kitchens: storage, recipe books and prep lists."
@@ -21,14 +23,30 @@
   <meta property="og:url" content="https://giosci1994.github.io/kitchen-app/" />
   <meta property="og:image" content="https://giosci1994.github.io/kitchen-app/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23ff5a5f'/%3E%3Cpath d='M9.5 16.5l4.5 4.5 8.5-9' fill='none' stroke='%23140708' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
+  <script>
+    /* Entrance animation only when motion is allowed. If Motion never loads, the class is removed and nothing stays hidden. */
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      var root = document.documentElement;
+      root.classList.add('motion-ready');
+      window.__kaReveal = setTimeout(function () { root.classList.remove('motion-ready'); }, 1500);
+    })();
+  </script>
   <link rel="stylesheet" href="./css/style.css" />
+  <!-- Optional motion (motion.dev). The page works the same without it. -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@14.10.1/dist/motion.js" defer
+    integrity="sha384-lnXs/o2QVHbH7aNA9JGkcMdW38AWVgMHWWrPU/fGgHi+eRj2j0a8va/1nlijpjHX" crossorigin="anonymous"
+    onerror="document.documentElement.classList.remove('motion-ready')"></script>
   <script src="./js/main.js" defer></script>
 </head>
 
@@ -41,17 +59,22 @@
     <div class="container nav-inner">
       <div class="brand">
         <a class="brand-main" href="#top" aria-label="Kitchen App Home">
+          <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5"/><path d="M6 10.5l2.75 2.75L14 8"/></svg>
           <span>Kitchen App</span>
         </a>
       </div>
 
-      <nav class="nav-links" aria-label="Primary">
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
         <a href="#features" data-en="Features" data-it="Caratteristiche">Features</a>
         <a href="#screenshots" data-en="Screenshots" data-it="Schermate">Screenshots</a>
         <a href="#quickstart" data-en="Install" data-it="Installazione">Install</a>
       </nav>
 
       <div class="nav-cta">
+        <button id="menu-toggle" class="btn ghost small menu-btn" type="button" aria-expanded="false"
+          aria-controls="primary-nav" aria-label="Open menu" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
         <button id="lang-toggle" class="btn ghost small lang-btn" type="button" aria-label="Passa all'italiano">IT</button>
         <a class="btn primary small" href="https://github.com/giosci1994/kitchen-app" target="_blank"
           rel="noreferrer">GitHub</a>
@@ -61,13 +84,13 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="hero-left">
+      <div class="hero-left reveal">
         <div class="kicker">
           <span class="dot"></span>
           <span data-en="Source-available · self-hosted" data-it="Source-available · self-hosted">Source-available · self-hosted</span>
         </div>
 
-        <h1 data-en="Professional kitchens, &lt;span class=&quot;accent-text&quot;&gt;reinvented&lt;/span&gt;." data-it="Gestione professionale, &lt;span class=&quot;accent-text&quot;&gt;reinventata&lt;/span&gt;.">Professional kitchens, <span class="accent-text">reinvented</span>.</h1>
+        <h1 data-en="Professional kitchens, &lt;span class=&quot;accent-text&quot;&gt;reinvented&lt;/span&gt;" data-it="Gestione professionale, &lt;span class=&quot;accent-text&quot;&gt;reinventata&lt;/span&gt;">Professional kitchens, <span class="accent-text">reinvented</span></h1>
 
         <p class="lead" data-en="A fast, clean web app that makes real-time inventory, the recipe book, prep lists and tasting menus simple. Installable as a PWA." data-it="Una Web App reattiva ed elegante progettata per semplificare l'inventario in tempo reale, la gestione del ricettario, le liste di preparazione (Prep-List) ed i menu degustazione. Installabile come PWA.">A fast, clean web app that makes real-time inventory, the recipe book, prep lists and tasting menus simple. Installable as a PWA.</p>
 
@@ -84,21 +107,18 @@
         </div>
       </div>
 
-      <div class="hero-right">
-        <div class="window">
+      <div class="hero-right reveal">
+        <div class="window phone">
           <div class="win-bar">
-            <div class="win-dot r"></div>
-            <div class="win-dot y"></div>
-            <div class="win-dot g"></div>
             <div class="win-title">Kitchen App - Dashboard</div>
           </div>
-          <img src="./assets/Home.jpg" alt="Kitchen App Dashboard">
+          <img src="./assets/Home.jpg" alt="Kitchen App Dashboard" width="1080" height="2222">
         </div>
       </div>
     </section>
 
     <section id="features" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="section-label" data-en="Features" data-it="Funzionalità">Features</span>
         <h2 data-en="Everything your kitchen needs." data-it="Tutto ciò di cui la tua cucina ha bisogno.">Everything your kitchen needs.</h2>
         <p data-en="One platform to cut the clutter and keep the whole brigade in sync." data-it="Una piattaforma integrata per eliminare il disordine e mantenere la brigata sincronizzata.">One platform to cut the clutter and keep the whole brigade in sync.</p>
@@ -106,32 +126,32 @@
 
       <div class="cards-grid">
         <div class="card reveal">
-          <span class="card-icon">📦</span>
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
           <h3 data-en="Storage &amp;amp; inventory" data-it="Magazzino &amp; Inventario">Storage &amp; inventory</h3>
           <p data-en="Real-time stock tracking, low-stock alerts and a grid built for smartphones." data-it="Tracciamento delle giacenze in tempo reale, avvisi di sottoscorta ed una griglia ottimizzata appositamente per smartphone.">Real-time stock tracking, low-stock alerts and a grid built for smartphones.</p>
         </div>
         <div class="card reveal">
-          <span class="card-icon">📖</span>
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
           <h3 data-en="Recipes &amp;amp; quantities" data-it="Ricettario &amp; Dosaggi">Recipes &amp; quantities</h3>
           <p data-en="Detailed technical sheets for every dish, with method, exact weights and high-resolution photos." data-it="Schede tecniche dettagliate per ogni piatto con procedurali, grammature precise e foto in alta definizione.">Detailed technical sheets for every dish, with method, exact weights and high-resolution photos.</p>
         </div>
         <div class="card reveal">
-          <span class="card-icon">🍽️</span>
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
           <h3 data-en="Menus &amp;amp; tasting" data-it="Carte &amp; Degustazione">Menus &amp; tasting</h3>
           <p data-en="Organise the restaurant's menus, tasting menus included, linked straight to the dishes in the recipe book." data-it="Organizza i menu del ristorante, inclusi i percorsi Degustazione con associazioni dirette ai piatti del ricettario.">Organise the restaurant's menus, tasting menus included, linked straight to the dishes in the recipe book.</p>
         </div>
         <div class="card reveal">
-          <span class="card-icon">📝</span>
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span>
           <h3 data-en="Prep lists" data-it="Prep-List">Prep lists</h3>
           <p data-en="Plan the brigade's work by date or by station. Quick add form and visual check-off." data-it="Organizza il lavoro della brigata suddiviso per data o linea di servizio. Form di aggiunta rapido e spunta visiva.">Plan the brigade's work by date or by station. Quick add form and visual check-off.</p>
         </div>
         <div class="card reveal">
-          <span class="card-icon">📅</span>
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></span>
           <h3 data-en="Events &amp;amp; bookings" data-it="Eventi &amp; Prenotazioni">Events &amp; bookings</h3>
           <p data-en="Plan banquets and special nights, with shopping and tasks linked to each upcoming event." data-it="Pianifica banchetti e serate speciali collegando direttamente la spesa ed i task agli eventi in programma.">Plan banquets and special nights, with shopping and tasks linked to each upcoming event.</p>
         </div>
         <div class="card reveal">
-          <span class="card-icon">📱</span>
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>
           <h3 data-en="PWA &amp;amp; chat" data-it="PWA &amp; Chat">PWA &amp; chat</h3>
           <p data-en="Install the app on iOS, Android or desktop. Talk fast with the built-in brigade chat." data-it="Installa l'app nativamente su iOS, Android o Desktop. Comunica velocemente grazie alla chat di brigata integrata.">Install the app on iOS, Android or desktop. Talk fast with the built-in brigade chat.</p>
         </div>
@@ -139,51 +159,51 @@
     </section>
 
     <section id="screenshots" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="section-label" data-en="Interface" data-it="Interfaccia">Interface</span>
-        <h2 data-en="Made for use on the line." data-it="Progettata per l'uso sul campo.">Made for use on the line.</h2>
+        <h2 id="screenshots-title" data-en="Made for use on the line." data-it="Progettata per l'uso sul campo.">Made for use on the line.</h2>
         <p data-en="Designed down to the details, smooth even in the middle of service." data-it="Design curato nei minimi dettagli per un'esperienza fluida anche durante il servizio.">Designed down to the details, smooth even in the middle of service.</p>
       </div>
 
-      <div class="shots-grid">
-        <figure class="shot reveal">
-          <img src="./assets/Magazzino.jpg" alt="Magazzino">
+      <div class="shots-grid reveal" tabindex="0" role="region" aria-labelledby="screenshots-title">
+        <figure class="shot">
+          <img src="./assets/Magazzino.jpg" alt="Magazzino" width="1080" height="2222" loading="lazy">
           <figcaption data-en="Storage" data-it="Gestione Magazzino">Storage</figcaption>
         </figure>
-        <figure class="shot reveal">
-          <img src="./assets/Ricettario.jpg" alt="Ricettario">
+        <figure class="shot">
+          <img src="./assets/Ricettario.jpg" alt="Ricettario" width="1080" height="2222" loading="lazy">
           <figcaption data-en="Digital recipe book" data-it="Ricettario Digitale">Digital recipe book</figcaption>
         </figure>
-        <figure class="shot reveal">
-          <img src="./assets/Menu.jpg" alt="Menu Degustazione">
+        <figure class="shot">
+          <img src="./assets/Menu.jpg" alt="Menu Degustazione" width="1080" height="2222" loading="lazy">
           <figcaption data-en="Tasting menu" data-it="Menu Degustazione">Tasting menu</figcaption>
         </figure>
-        <figure class="shot reveal">
-          <img src="./assets/Prep_list.jpg" alt="Prep List">
+        <figure class="shot">
+          <img src="./assets/Prep_list.jpg" alt="Prep List" width="1080" height="2222" loading="lazy">
           <figcaption data-en="Prep list" data-it="Prep List">Prep list</figcaption>
         </figure>
-        <figure class="shot reveal">
-          <img src="./assets/Mis_en_place.jpg" alt="Mise en Place">
+        <figure class="shot">
+          <img src="./assets/Mis_en_place.jpg" alt="Mise en Place" width="1080" height="2222" loading="lazy">
           <figcaption data-en="Mise en place" data-it="Mise en Place">Mise en place</figcaption>
         </figure>
-        <figure class="shot reveal">
-          <img src="./assets/Eventi.jpg" alt="Eventi">
+        <figure class="shot">
+          <img src="./assets/Eventi.jpg" alt="Eventi" width="1080" height="2222" loading="lazy">
           <figcaption data-en="Events calendar" data-it="Calendario Eventi">Events calendar</figcaption>
         </figure>
-        <figure class="shot reveal">
-          <img src="./assets/Chat.jpg" alt="Chat">
+        <figure class="shot">
+          <img src="./assets/Chat.jpg" alt="Chat" width="1080" height="2222" loading="lazy">
           <figcaption data-en="Brigade chat" data-it="Chat di Brigata">Brigade chat</figcaption>
         </figure>
       </div>
     </section>
 
     <section id="quickstart" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="section-label" data-en="Install" data-it="Installazione">Install</span>
         <h2 data-en="Quick start with Docker" data-it="Avvio Rapido con Docker">Quick start with Docker</h2>
       </div>
 
-      <div class="quickstart">
+      <div class="quickstart reveal">
         <p data-en="Deploy it with Docker Compose on any server or Raspberry Pi." data-it="Esegui semplicemente il deployment tramite Docker Compose su qualsiasi server o Raspberry Pi.">Deploy it with Docker Compose on any server or Raspberry Pi.</p>
         <div class="code-block">
 <pre><code data-en="# Clone the repository
@@ -229,6 +249,7 @@ docker compose exec app node scripts/seed-demo.js</code></pre>
 
     <footer class="footer">
       <div class="footer-left">
+        <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5"/><path d="M6 10.5l2.75 2.75L14 8"/></svg>
         <span>Kitchen App © <span id="year">2026</span></span>
         <span>·</span>
         <span data-en="Crafted by &lt;a href=&quot;https://github.com/giosci1994&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;giosci1994&lt;/a&gt;" data-it="Crafted by &lt;a href=&quot;https://github.com/giosci1994&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;giosci1994&lt;/a&gt;">Crafted by <a href="https://github.com/giosci1994" target="_blank" rel="noreferrer">giosci1994</a></span>

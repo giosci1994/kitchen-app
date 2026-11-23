@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Kitchen App: the check-off square of the prep list. Full-bleed background, mark inside the maskable safe zone. -->
+  <rect width="512" height="512" fill="#0f1115"/>
+  <rect x="120" y="120" width="272" height="272" rx="76" fill="#ff5a5f"/>
+  <path d="M195.6 263.6L237.1 305.1L316.4 225.8" fill="none" stroke="#1a0607" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
